@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanoi Adventure — Inbound Vietnam Travel &amp; Cultural Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#111827',
+                        muted: '#4B5563',
+                        subtle: '#6B7280',
+                        accent: '#1B4332',
+                        accentHover: '#143326',
+                        warm: '#B45309',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-accent selection:text-white">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-4 gap-4">
+                <a href="#home" class="shrink-0 group">
+                    <span class="block text-xl sm:text-2xl font-bold tracking-tight text-ink group-hover:text-accent transition">
+                        Hanoi Adventure
+                    </span>
+                    <span class="block text-[11px] uppercase tracking-[0.18em] text-subtle mt-0.5">
+                        Inbound Vietnam Travel
+                    </span>
+                </a>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8 w-full lg:w-auto justify-between lg:justify-end">
+                    <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-medium text-ink">
+                        <a href="#home" class="hover:text-accent transition py-1">Home</a>
+                        <a href="#land-tours" class="hover:text-accent transition py-1">Land Tours</a>
+                        <a href="#days-tours" class="hover:text-accent transition py-1">Days Tours</a>
+                        <a href="#contact-us" class="hover:text-accent transition py-1">Contact Us</a>
+                    </nav>
+                    <form onsubmit="handleHeaderSearch(event)" class="flex items-center border border-gray-300 rounded-md overflow-hidden bg-white focus-within:border-ink transition w-full sm:w-auto">
+                        <label for="header-search-input" class="sr-only">Search tours</label>
+                        <input
+                            type="text"
+                            id="header-search-input"
+                            oninput="liveSearchTours(this.value)"
+                            placeholder="Search destinations, tours..."
+                            class="px-3 py-1.5 text-sm text-ink placeholder-gray-400 focus:outline-none w-full sm:w-48 md:w-56"
+                        >
+                        <button type="submit" class="px-3.5 py-1.5 bg-ink hover:bg-accent text-white text-xs font-medium tracking-wide transition shrink-0">
+                            Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20">
+            <div class="relative rounded-xl overflow-hidden border border-gray-200 bg-gray-100 h-[360px] sm:h-[460px] lg:h-[540px]">
+                <div id="hero-slide-0" class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100">
+                    <img
+                        src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1800&q=85"
+                        onerror="this.src='https://placehold.co/1800x900/F3F4F6/111827?text=Hanoi+Adventure+-+Ha+Long+Bay'"
+                        alt="Ha Long Bay and Northern Vietnam Heritage"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 text-white max-w-2xl">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gray-200 mb-2">Northern Vietnam Journeys</p>
+                        <h2 class="text-2xl sm:text-4xl font-semibold leading-tight">
+                            Discover limestone bays, mountain passes, and living heritage across Northern Vietnam
+                        </h2>
+                    </div>
+                </div>
+                <div id="hero-slide-1" class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                    <img
+                        src="https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=1800&q=85"
+                        onerror="this.src='https://placehold.co/1800x900/F3F4F6/111827?text=Hanoi+Adventure+-+Terraced+Mountains'"
+                        alt="Terraced mountain valleys in Northern Vietnam"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 text-white max-w-2xl">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gray-200 mb-2">Highland Cultures &amp; Landscapes</p>
+                        <h2 class="text-2xl sm:text-4xl font-semibold leading-tight">
+                            Connect with ethnic traditions, terraced rice fields, and tranquil mountain lakes
+                        </h2>
+                    </div>
+                </div>
+                <div id="hero-slide-2" class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                    <img
+                        src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1800&q=85"
+                        onerror="this.src='https://placehold.co/1800x900/F3F4F6/111827?text=Hanoi+Adventure+-+Hanoi+Old+Quarter'"
+                        alt="Hanoi Old Quarter and traditional craft villages"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 text-white max-w-2xl">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gray-200 mb-2">Hanoi Culture, Craft &amp; Cuisine</p>
+                        <h2 class="text-2xl sm:text-4xl font-semibold leading-tight">
+                            Cycle to Ancient Co Loa, visit Bat Trang pottery artisans, and taste Hanoi street food
+                        </h2>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 z-20 flex items-center gap-2">
+                    <button type="button" onclick="changeHeroSlide(-1)" class="px-3.5 py-2 rounded-md bg-white/90 hover:bg-white text-ink text-xs font-medium transition">
+                        Prev
+                    </button>
+                    <button type="button" onclick="changeHeroSlide(1)" class="px-3.5 py-2 rounded-md bg-white/90 hover:bg-white text-ink text-xs font-medium transition">
+                        Next
+                    </button>
+                </div>
+            </div>
+            <div class="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-2">About Us</p>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+                        Hanoi Adventure
+                    </h1>
+                    <p class="text-sm text-subtle mt-2">
+                        Inbound Vietnam Travel &amp; Cultural Experiences
+                    </p>
+                </div>
+                <div class="lg:col-span-8">
+                    <p class="text-base sm:text-lg text-muted leading-relaxed">
+                        Hanoi Adventure is an international travel company specializing in inbound tours, helping international visitors discover Vietnam’s natural beauty, culture, and people. We offer a variety of journeys, from exploring the northern mountains to experiencing Hanoi’s culture, cuisine, and traditional craft villages. Our goal is to provide authentic, enjoyable, and memorable experiences of Vietnam.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
+                        <a href="#land-tours" class="px-5 py-2.5 rounded-md bg-accent hover:bg-accentHover text-white text-sm font-medium transition">
+                            Explore Land Tours
+                        </a>
+                        <a href="#days-tours" class="px-5 py-2.5 rounded-md border border-gray-300 hover:border-ink text-ink text-sm font-medium transition">
+                            Browse Days Tours
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="search-results-section" class="hidden bg-gray-50 border-b border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.18em] text-accent font-semibold">Search Results</p>
+                    <h2 id="search-results-heading" class="text-2xl font-bold text-ink mt-1">Found 0 tours</h2>
+                </div>
+                <button type="button" onclick="clearSearch()" class="self-start sm:self-auto px-4 py-2 rounded-md border border-gray-300 bg-white hover:border-ink text-xs font-medium text-ink transition">
+                    Clear Search
+                </button>
+            </div>
+            <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </div>
+    </section>
+    <section id="land-tours" class="bg-white border-b border-gray-200 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-2">Multi-Day Journeys</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                    Land Tours — Northern Mountains &amp; Heritage Routes
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                    Multi-day inbound itineraries departing from Hanoi, combining iconic landscapes, mountain hospitality, local crafts, and cultural immersion across Northern Vietnam.
+                </p>
+            </div>
+
+            <div id="land-tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </div>
+    </section>
+    <section id="days-tours" class="bg-white border-b border-gray-200 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-2">Day &amp; Evening Experiences</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                    Days Tours — Cycling Tour &amp; Food Tour in Hanoi
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                    Focused day and evening experiences around Hanoi’s historic landmarks, river dikes, craft villages, quiet alleys, and classic street food spots.
+                </p>
+            </div>
+            <div class="mb-14">
+                <div class="border-b border-gray-200 pb-3 mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-semibold text-ink">
+                        Cycling Tour
+                    </h3>
+                    <span class="text-xs text-subtle">Daily departures • Countryside &amp; Craft Villages</span>
+                </div>
+                <div id="cycling-tours-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Ride to the Lost Kingdom & Motorbike Craft Village Tour rendered via JS -->
+                </div>
+            </div>
+            <div>
+                <div class="border-b border-gray-200 pb-3 mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-semibold text-ink">
+                        Food Tour
+                    </h3>
+                    <span class="text-xs text-subtle">Daily departures • Evening &amp; Half-Day Hanoi Exploration</span>
+                </div>
+                <div id="food-tours-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-us" class="bg-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-2">Get in Touch</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                            Contact Us
+                        </h2>
+                        <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                            Reach out to Hanoi Adventure for custom inbound itineraries, group inquiries, or questions about any of our Land Tours and Days Tours.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-6 space-y-5 text-sm">
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-subtle mb-1">Phone</span>
+                            <a href="tel:+84921862163" class="text-base font-semibold text-ink hover:text-accent transition">
+                                (+84) 921.862.163
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-subtle mb-1">Gmail</span>
+                            <a href="mailto:HaNoiAdventure@gmail.com" class="text-base font-semibold text-ink hover:text-accent transition">
+                                HaNoiAdventure@gmail.com
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-subtle mb-1">Address</span>
+                            <p class="text-base font-medium text-ink">
+                                92 Hao Nam, O Cho Dua, Ha Noi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-ink mb-2">Send Message</h3>
+                    <p class="text-sm text-muted mb-6">
+                        Fill out the form below and our team will get back to you promptly.
+                    </p>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                    Full Name *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="contact-name"
+                                    required
+                                    placeholder="Your full name"
+                                    class="w-full rounded-md border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                                >
+                            </div>
+                            <div>
+                                <label for="contact-phone" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                    Phone *
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="contact-phone"
+                                    required
+                                    placeholder="Your phone number"
+                                    class="w-full rounded-md border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                Email *
+                            </label>
+                            <input
+                                type="email"
+                                id="contact-email"
+                                required
+                                placeholder="you@example.com"
+                                class="w-full rounded-md border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                Message *
+                            </label>
+                            <textarea
+                                id="contact-message"
+                                rows="4"
+                                required
+                                placeholder="Tell us about the tour you are interested in, travel dates, or group size..."
+                                class="w-full rounded-md border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                            ></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="px-6 py-3 rounded-md bg-accent hover:bg-accentHover text-white text-sm font-medium transition">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="contact-feedback" class="hidden mt-5 p-4 rounded-md bg-white border border-accent text-sm text-ink">
+                        <p class="font-semibold text-accent mb-1">Message Sent</p>
+                        <p id="contact-feedback-text" class="text-muted"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-muted">
+            <div>
+                <p class="font-bold text-ink text-base">Hanoi Adventure</p>
+                <p class="text-xs text-subtle mt-1">
+                    92 Hao Nam, O Cho Dua, Ha Noi &bull; Phone: (+84) 921.862.163 &bull; HaNoiAdventure@gmail.com
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-ink">
+                <a href="#home" class="hover:text-accent transition">Home</a>
+                <a href="#land-tours" class="hover:text-accent transition">Land Tours</a>
+                <a href="#days-tours" class="hover:text-accent transition">Days Tours</a>
+                <a href="#contact-us" class="hover:text-accent transition">Contact Us</a>
+            </div>
+            <p class="text-xs text-subtle">
+                &copy; 2026 Hanoi Adventure. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <div id="tour-modal" class="fixed inset-0 z-50 hidden bg-black/60 p-3 sm:p-6 overflow-y-auto flex items-center justify-center">
+        <div class="bg-white rounded-xl border border-gray-200 max-w-4xl w-full overflow-hidden my-auto shadow-2xl">
+
+            <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-4 bg-white">
+                <div>
+                    <span id="modal-category-label" class="text-[11px] uppercase tracking-[0.18em] text-accent font-semibold block"></span>
+                    <h3 id="modal-tour-title" class="text-lg sm:text-xl font-bold text-ink mt-0.5"></h3>
+                </div>
+                <button type="button" onclick="closeTourModal()" class="px-3.5 py-1.5 rounded-md border border-gray-300 hover:border-ink text-xs font-medium text-ink transition shrink-0">
+                    Close
+                </button>
+            </div>
+
+            <div class="px-6 border-b border-gray-200 bg-gray-50 flex items-center gap-6 text-sm font-medium">
+                <button type="button" id="tab-btn-itinerary" onclick="switchModalTab('itinerary')" class="py-3 border-b-2 border-accent text-accent font-semibold transition">
+                    Full Itinerary
+                </button>
+                <button type="button" id="tab-btn-booking" onclick="switchModalTab('booking')" class="py-3 border-b-2 border-transparent text-muted hover:text-ink transition">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="p-6 max-h-[75vh] overflow-y-auto">
+                <div id="modal-panel-itinerary" class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg bg-gray-50 border border-gray-200">
+                        <div class="space-y-1">
+                            <p class="text-xs text-subtle">Duration</p>
+                            <p id="modal-duration" class="text-sm font-semibold text-ink"></p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs text-subtle">Departure</p>
+                            <p class="text-sm font-semibold text-ink">Hanoi</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs text-subtle">Price</p>
+                            <p id="modal-price" class="text-lg font-bold text-warm"></p>
+                        </div>
+                        <button type="button" onclick="switchModalTab('booking')" class="px-4 py-2 rounded-md bg-accent hover:bg-accentHover text-white text-xs font-medium transition">
+                            Book Now
+                        </button>
+                    </div>
+
+                    <div id="modal-itinerary-list" class="space-y-4">
+                    </div>
+                </div>
+                <div id="modal-panel-booking" class="hidden">
+                    <div class="max-w-xl mx-auto">
+                        <div class="mb-5 p-4 rounded-lg bg-gray-50 border border-gray-200">
+                            <p class="text-xs text-subtle">Selected Journey</p>
+                            <p id="booking-summary-title" class="text-base font-bold text-ink mt-0.5"></p>
+                            <p id="booking-summary-price" class="text-sm font-semibold text-warm mt-1"></p>
+                        </div>
+
+                        <form id="tour-booking-form" onsubmit="handleTourBookingSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="book-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                        Full Name *
+                                    </label>
+                                    <input type="text" id="book-name" required placeholder="Your full name" class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="book-phone" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                        Phone *
+                                    </label>
+                                    <input type="tel" id="book-phone" required placeholder="Your phone number" class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="book-email" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                        Email *
+                                    </label>
+                                    <input type="email" id="book-email" required placeholder="you@example.com" class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="book-guests" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                        Number of Guests *
+                                    </label>
+                                    <input type="number" id="book-guests" min="1" max="100" value="2" required class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="book-date" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                    Preferred Departure Date *
+                                </label>
+                                <input type="date" id="book-date" required class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label for="book-note" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                                    Additional Notes
+                                </label>
+                                <textarea id="book-note" rows="3" placeholder="Hotel pickup details in Hanoi Old Quarter, dietary requests, or group notes..." class="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button type="submit" class="px-6 py-3 rounded-md bg-accent hover:bg-accentHover text-white text-sm font-medium transition">
+                                    Confirm Booking
+                                </button>
+                                <button type="button" onclick="switchModalTab('itinerary')" class="px-4 py-3 rounded-md border border-gray-300 hover:border-ink text-ink text-sm font-medium transition">
+                                    Back to Itinerary
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="booking-confirmation-box" class="hidden mt-6 p-5 rounded-lg bg-gray-50 border border-accent space-y-2">
+                            <p class="text-base font-bold text-accent">Booking Request Received</p>
+                            <p id="booking-confirmation-detail" class="text-sm text-ink leading-relaxed"></p>
+                            <p class="text-xs text-muted pt-1">
+                                Hanoi Adventure will contact you to confirm details. Direct inquiries: (+84) 921.862.163 or HaNoiAdventure@gmail.com.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toursData = [
+            {
+                id: 1,
+                category: 'land',
+                subGroup: 'land',
+                categoryLabel: 'Land Tour',
+                title: 'Tour 1: Hanoi – Tuyen Quang – Lao Cai',
+                duration: '4 Days 3 Nights',
+                priceNumber: 173,
+                priceDisplay: '$173/pax',
+                summary: 'Explore Tan Trao historic site, Na Hang – Lam Binh reservoir, Hoang Su Phi terraced fields & Shan Tuyet tea hills, Red Dao herbal bath, and Sapa.',
+                images: [
+                    'https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Day 1: Hanoi – Tuyen Quang',
+                        detail: 'Depart from Hanoi for Tuyen Quang. Visit the Tan Trao Special National Relic Site (Tan Trao Communal House, Tan Trao Banyan Tree, Na Nua Hut). Have lunch in Na Hang. In the afternoon, cruise across the Na Hang – Lam Binh reservoir past Coc Vai Pha, Pac Ta Mountain, and Khuoi Nhi Waterfall. In the evening, enjoy traditional Tay cuisine and Then singing with Tinh lute.'
+                    },
+                    {
+                        step: 'Day 2: Na Hang – Thong Nguyen (Hoang Su Phi)',
+                        detail: 'Travel along scenic mountain roads beside the Nam Ty stream to Thong Nguyen in Hoang Su Phi. Relax amidst mountain scenery, admire layered rice terraces, and experience picking ancient Shan Tuyet tea in Thong Nguyen – Nam Hong. In the afternoon, unwind with a traditional Red Dao herbal bath.'
+                    },
+                    {
+                        step: 'Day 3: Hoang Su Phi – Sapa',
+                        detail: 'Admire the scenic rice terraces of Ban Luoc. Drive to Bac Ha for lunch and visit the Hoang A Tuong Mansion or explore the Bac Ha market (when schedule aligns). Arrive in Sapa in the afternoon to sample highland specialties and stroll around Sapa Stone Church in the evening.'
+                    },
+                    {
+                        step: 'Day 4: Sapa – Hanoi',
+                        detail: 'In the morning, visit Muong Hoa Valley and learn about local mountain villages. Enjoy lunch before taking the expressway back to Hanoi to conclude the journey.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                category: 'land',
+                subGroup: 'land',
+                categoryLabel: 'Land Tour',
+                title: 'Tour 2: Hanoi – Ninh Binh (Tam Coc – Bai Dinh Pagoda) – Ha Long – Yen Tu',
+                duration: '3 Days 2 Nights',
+                priceNumber: 154,
+                priceDisplay: '$154/pax',
+                summary: 'Discover Hanoi’s cultural landmarks, row through Tam Coc and visit Bai Dinh Pagoda, cruise Ha Long Bay, and ascend sacred Yen Tu mountain.',
+                images: [
+                    'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Day 1: Hanoi City Discovery',
+                        detail: 'Visit West Lake, ancient Tran Quoc Pagoda, and Quan Thanh Temple. Ride an electric car around Hanoi Old Quarter and see Hoan Kiem Lake, Ngoc Son Temple, and The Huc Bridge. In the evening, enjoy a traditional Water Puppet performance.'
+                    },
+                    {
+                        step: 'Day 2: Hanoi – Tam Coc – Bai Dinh Pagoda – Ha Long',
+                        detail: 'Travel to Ninh Binh and take a traditional sampan boat ride along the Ngo Dong River through Tam Coc. Enjoy local Ninh Binh specialties. In the afternoon, visit Bai Dinh Pagoda complex, then continue to Ha Long with free evening time at Ha Long Night Market.'
+                    },
+                    {
+                        step: 'Day 3: Ha Long – Yen Tu – Hanoi',
+                        detail: 'Board a boat to cruise across Ha Long Bay past Thien Cung Cave, Fighting Chicken Islet, and Incense Burner Islet. In the afternoon, head to Yen Tu and take the cable car up toward Hoa Yen Pagoda. Stop along the return route to Hanoi to taste and buy Hai Duong green bean cake.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                category: 'land',
+                subGroup: 'land',
+                categoryLabel: 'Land Tour',
+                title: 'Tour 3: Hanoi – Ha Giang – Then Pa Village – Tay Wedding – Nho Que River',
+                duration: '5 Days 4 Nights',
+                priceNumber: 422,
+                priceDisplay: '$422/pax',
+                summary: 'Journey across Dong Van Karst Plateau, Nho Que River & Tu San Gorge, Then Pa Village beeswax & indigo craft, Tan Trao Onsen, and a Tay wedding experience.',
+                images: [
+                    'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Day 1: Hanoi – Ha Giang',
+                        detail: 'Depart from Hanoi for Ha Giang City and stop at the KM0 Milestone. Enjoy local highland dishes and view the city from Nui Cam Coffee.'
+                    },
+                    {
+                        step: 'Day 2: Ha Giang – Dong Van – Nho Que River',
+                        detail: 'View Quan Ba Twin Mountains and drive over Tham Ma Slope; visit Lung Cam Cultural Village (Pao’s House) and the Vuong Family Mansion (buckwheat blossoms when in season). Cross Ma Pi Leng Pass and take a boat along the Nho Que River through Tu San Canyon. Free evening in Dong Van Ancient Town.'
+                    },
+                    {
+                        step: 'Day 3: Dong Van – Lung Cu – Then Pa Village – Quan Ba',
+                        detail: 'Visit Dong Van Market (on Sunday mornings) and ascend Lung Cu Flagpole. Stop by Then Pa Village to learn about earthen houses, Mat Rong Lake, and traditional beeswax painting and indigo dyeing. Pause at Lo Lo Chai & Northernmost Cafe before overnighting in Quan Ba.'
+                    },
+                    {
+                        step: 'Day 4: Quan Ba – Tha Village – Tan Trao',
+                        detail: 'Taste highland corn pho and visit a Tay village at Tha Village or Ha Thanh. In the afternoon, travel toward Tuyen Quang and relax at Flamingo Tan Trao Onsen.'
+                    },
+                    {
+                        step: 'Day 5: ATK Tan Trao – Hanoi',
+                        detail: 'Experience local traditions through a Tay wedding ceremony and banquet in ATK Tan Trao. Return to Hanoi in the afternoon.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                category: 'land',
+                subGroup: 'land',
+                categoryLabel: 'Land Tour',
+                title: 'Tour 4: Hanoi – Cao Bang – Ban Gioc Waterfall – Ba Be',
+                duration: '3 Days 2 Nights',
+                priceNumber: 135,
+                priceDisplay: '$135/pax',
+                summary: 'Visit Pac Bo historic site, admire Ban Gioc Waterfall, explore Nguom Ngao Cave, and cruise across serene Ba Be Lake.',
+                images: [
+                    'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Day 1: Hanoi – Cao Bang',
+                        detail: 'Travel from Hanoi to Cao Bang. Visit the Pac Bo Special National Relic Site with turquoise Lenin Stream, Karl Marx Mountain, and Kim Dong Memorial Site. Enjoy a relaxed evening sampling Cao Bang dishes.'
+                    },
+                    {
+                        step: 'Day 2: Ban Gioc Waterfall – Nguom Ngao Cave – Ba Be',
+                        detail: 'Admire majestic Ban Gioc Waterfall and visit Phat Tich Truc Lam Ban Gioc Pagoda. Explore the limestone formations inside Nguom Ngao Cave before traveling to Ba Be National Park for overnight stay.'
+                    },
+                    {
+                        step: 'Day 3: Ba Be National Park – Hanoi',
+                        detail: 'Take a boat ride across Ba Be Lake passing Fairy Pond, An Ma Temple, and Widow Islet. Try kayaking or listen to local Tay Then melodies before returning to Hanoi in the afternoon.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                category: 'land',
+                subGroup: 'land',
+                categoryLabel: 'Land Tour',
+                title: 'Tour 5: Hanoi – Bac Ninh – Quang Ninh – Ninh Binh',
+                duration: '5 Days 4 Nights',
+                priceNumber: 211,
+                priceDisplay: '$211/pax',
+                summary: 'Follow a cultural and scenic circuit through Dong Ho painting village, Yen Tu Lang Nuong night gathering, Ha Long Bay, Sinh Duoc Cooperative, and Tam Coc.',
+                images: [
+                    'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Day 1: Hanoi – Bac Ninh – Yen Tu',
+                        detail: 'Visit Dong Ho folk painting village in Bac Ninh, then stop at Vinh Nghiem Pagoda and Kiep Bac Temple. Arrive at Yen Tu in the afternoon, try local chicken soup with Ruou Bau, and join the Lang Nuong evening gathering.'
+                    },
+                    {
+                        step: 'Day 2: Yen Tu – Quang Ninh',
+                        detail: 'Join a morning yoga or meditation session at Yen Tu; ride the cable car toward Dong Pagoda or take part in a craft session at Lang Nuong. Continue to Ha Long in the afternoon for a multi-tier steamed seafood hotpot and a stroll around Bai Chay or Vui Fest night market.'
+                    },
+                    {
+                        step: 'Day 3: Ha Long Bay Exploration',
+                        detail: 'Cruise across Ha Long Bay past a pearl village, Sung Sot Cave, and Ti Top Island. In the afternoon, enjoy free time at Yoko Onsen Quang Hanh, take a red-sail boat ride, or relax along Bai Chay.'
+                    },
+                    {
+                        step: 'Day 4: Ha Long – Ninh Binh',
+                        detail: 'Travel to Ninh Binh to visit Hoa Lu Ancient Capital. Stop at Sinh Duoc Cooperative to taste honeysuckle tea and make herbal soap. In the evening, enjoy Ninh Binh goat dishes, walk through Hoa Lu Ancient Town, or watch the Heroic Flag Cloth live show.'
+                    },
+                    {
+                        step: 'Day 5: Ninh Binh – Hanoi',
+                        detail: 'Take a sampan boat along the Ngo Dong River at Tam Coc and visit Thai Vi Temple and Bich Dong Pagoda. Depart for Hanoi in the afternoon.'
+                    }
+                ]
+            },
+
+            {
+                id: 6,
+                category: 'days',
+                subGroup: 'cycling',
+                categoryLabel: 'Days Tour — Cycling Tour',
+                title: 'Ride to the Lost Kingdom: Cycle Hanoi to Ancient Co Loa',
+                duration: '1 Day (Starts 08:00)',
+                priceNumber: 55,
+                priceDisplay: '$55/pax',
+                summary: 'Cycle across historic Long Bien Bridge and quiet rural lanes to Ancient Co Loa Citadel, complete with a local family lunch and traditional tea.',
+                images: [
+                    'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Stop 1: Pickup in Hanoi Old Quarter',
+                        detail: 'Meet your guide at your Hanoi Old Quarter hotel, get fitted with a bicycle and helmet, and go through a quick route and safety briefing.'
+                    },
+                    {
+                        step: 'Stop 2: Cross Historic Long Bien Bridge',
+                        detail: 'Ride across the century-old steel bridge spanning the Red River with views of riverbanks, orchards, and morning activity below.'
+                    },
+                    {
+                        step: 'Stop 3: Ride Through Suburban Farmland',
+                        detail: 'Leave city traffic behind on quiet village paths bordered by banana groves, vegetable plots, and rural ponds.'
+                    },
+                    {
+                        step: 'Stop 4: Visit Mach Trang Village',
+                        detail: 'Learn about long-standing local noodle and cake making traditions in the Co Loa area and chat with villagers.'
+                    },
+                    {
+                        step: 'Stop 5: Explore Ancient Co Loa Citadel',
+                        detail: 'Visit Vietnam’s ancient capital site associated with King An Duong Vuong, including the temple, Ngoc Well, and My Chau shrine.'
+                    },
+                    {
+                        step: 'Stop 6: Home-Cooked Lunch with Locals',
+                        detail: 'Enjoy a traditional Northern Vietnamese home-cooked lunch prepared with fresh seasonal ingredients.'
+                    },
+                    {
+                        step: 'Stop 7: Traditional House & Tea Break',
+                        detail: 'Rest in a traditional wooden house, sip hot green tea, and hear stories about the ancient citadel.'
+                    },
+                    {
+                        step: 'Stop 8: Bamboo-Lined Village Lanes',
+                        detail: 'Continue cycling along shaded rural lanes and pass historic communal village gates and shrines.'
+                    },
+                    {
+                        step: 'Stop 9: Return Across Long Bien Bridge',
+                        detail: 'Head back toward central Hanoi over Long Bien Bridge in the softer afternoon light.'
+                    },
+                    {
+                        step: 'Stop 10: Return to Hanoi Old Quarter',
+                        detail: 'Return your bike and arrive back at your hotel in the Old Quarter around 16:00.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                category: 'days',
+                subGroup: 'cycling',
+                categoryLabel: 'Days Tour — Cycling Tour',
+                title: 'Motorbike Craft Village Tour',
+                duration: '1 Day (Starts 08:30)',
+                priceNumber: 45,
+                priceDisplay: '$45/pax',
+                summary: 'Ride by motorbike along the Red River dike to Bat Trang pottery village, shape clay at a local workshop, and visit Bat Trang Pottery Museum.',
+                images: [
+                    'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Stop 1: Pickup in Central Hanoi',
+                        detail: 'Meet your driver and guide in Hanoi’s Old Quarter and put on a fitted helmet before setting off.'
+                    },
+                    {
+                        step: 'Stop 2: Ride Along the Red River Dike',
+                        detail: 'Travel along the elevated dike road past riverside plots, flower gardens, and orchards.'
+                    },
+                    {
+                        step: 'Stop 3: Explore Bat Trang Pottery Market',
+                        detail: 'Walk through the lively market filled with everyday ceramics, glazed tableware, and decorative pieces.'
+                    },
+                    {
+                        step: 'Stop 4: Hands-On Pottery Workshop',
+                        detail: 'Visit a family workshop to see how clay is prepared, shaped, glazed, and fired, and try shaping your own piece on a wheel.'
+                    },
+                    {
+                        step: 'Stop 5: Visit Bat Trang Pottery Museum',
+                        detail: 'Tour the museum inspired by the potter’s wheel and learn about the village’s centuries-old ceramic heritage.'
+                    },
+                    {
+                        step: 'Stop 6: Local Family Lunch',
+                        detail: 'Sit down for a hearty local lunch featuring regional dishes and seasonal greens.'
+                    },
+                    {
+                        step: 'Stop 7: Brick Alleys, Tea & Souvenirs',
+                        detail: 'Stroll through narrow brick lanes, enjoy a cup of tea, and browse handmade ceramics.'
+                    },
+                    {
+                        step: 'Stop 8: Return to Hanoi',
+                        detail: 'Ride back into Hanoi and return to your Old Quarter drop-off point around 15:30.'
+                    }
+                ]
+            },
+
+            {
+                id: 8,
+                category: 'days',
+                subGroup: 'food',
+                categoryLabel: 'Days Tour — Food Tour',
+                title: 'Hanoi Old Quarter Food Tour',
+                duration: 'Evening (Approx. 3 – 3.5 Hours)',
+                priceNumber: 25,
+                priceDisplay: '$25/pax',
+                summary: 'Cycle through the Old Quarter at night and sample classic Hanoi dishes including cha ca, bun cha, banh mi, five-color sticky rice, and sweet treats.',
+                images: [
+                    'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Stop 1: Evening Meet & Bike Check in Old Quarter',
+                        detail: 'Meet your guide around 18:00 in Hanoi’s Old Quarter and check your bike equipped with lights for evening riding.'
+                    },
+                    {
+                        step: 'Stop 2: Ride Past the Old Quarter Night Market',
+                        detail: 'Pedal through bustling streets as evening stalls open and neighborhood life picks up pace.'
+                    },
+                    {
+                        step: 'Stop 3: Savoury Street Snacks',
+                        detail: 'Stop at a local street stall for crispy fried snacks such as nem chua ran or banh goi served with dipping sauce.'
+                    },
+                    {
+                        step: 'Stop 4: Taste Hanoi Cha Ca',
+                        detail: 'Enjoy seasoned fish sizzled with dill, spring onions, rice noodles, and roasted peanuts.'
+                    },
+                    {
+                        step: 'Stop 5: Five-Color Sticky Rice (Xoi Ngu Sac)',
+                        detail: 'Sample fragrant sticky rice naturally colored with traditional plant ingredients.'
+                    },
+                    {
+                        step: 'Stop 6: Crisp Hanoi Banh Mi',
+                        detail: 'Stop for a crusty baguette layered with savory fillings, pate, and fresh herbs.'
+                    },
+                    {
+                        step: 'Stop 7: Charcoal-Grilled Bun Cha',
+                        detail: 'Taste grilled pork and meatballs served with vermicelli noodles, herbs, and tangy broth.'
+                    },
+                    {
+                        step: 'Stop 8: Sweet Doughnut & Fresh Sugarcane Juice',
+                        detail: 'Wrap up the tasting route with sweet fried cakes (banh ran) and fresh pressed sugarcane juice.'
+                    },
+                    {
+                        step: 'Stop 9: Loop Past Hoan Kiem Lake & Finish',
+                        detail: 'Take an evening spin past Hoan Kiem Lake before heading back to your hotel.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                category: 'days',
+                subGroup: 'food',
+                categoryLabel: 'Days Tour — Food Tour',
+                title: 'Cycling Tour Around Hanoi',
+                duration: 'Half Day (Approx. 4 Hours)',
+                priceNumber: 28,
+                priceDisplay: '$28/pax',
+                summary: 'Cycle past Huu Tiep Lake (B52 Lake), 1972 wartime history sites, narrow back alleys, the Black Market, and Long Bien Bridge.',
+                images: [
+                    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=900&q=80'
+                ],
+                itinerary: [
+                    {
+                        step: 'Stop 1: Pickup in Hanoi Old Quarter',
+                        detail: 'Meet your guide in the Old Quarter (morning 08:00 or afternoon 13:30), pick up your bicycle, and start the ride.'
+                    },
+                    {
+                        step: 'Stop 2: Huu Tiep Lake (B52 Lake) in Ngoc Ha',
+                        detail: 'See the B52 bomber wreckage resting in the small lake nestled within a quiet residential neighborhood.'
+                    },
+                    {
+                        step: 'Stop 3: Story of the Last Emperor’s Residence',
+                        detail: 'Hear historical context about the end of Vietnam’s monarchy and historic sites around the city.'
+                    },
+                    {
+                        step: 'Stop 4: 1972 Wartime History Landmarks',
+                        detail: 'Ride past streets and sites connected to Hanoi’s 1972 wartime history and air-raid memories.'
+                    },
+                    {
+                        step: 'Stop 5: Hanoi Black Market (Cho Troi)',
+                        detail: 'Pass through the long-standing market area known for hardware, spare parts, and eclectic everyday goods.'
+                    },
+                    {
+                        step: 'Stop 6: Narrow Hanoi Back Alleys',
+                        detail: 'Weave through tight residential alleys and observe daily courtyard and street life.'
+                    },
+                    {
+                        step: 'Stop 7: Seasonal Fruit Refreshment Break',
+                        detail: 'Pause for a rest and enjoy fresh seasonal Vietnamese fruit and local tea.'
+                    },
+                    {
+                        step: 'Stop 8: Cross Long Bien Bridge',
+                        detail: 'Ride onto Long Bien Bridge for wide views over the Red River and the city’s layered history.'
+                    },
+                    {
+                        step: 'Stop 9: Return to Hanoi Old Quarter',
+                        detail: 'Cycle back to the Old Quarter where the half-day tour concludes.'
+                    }
+                ]
+            }
+        ];
+
+        const cardImageIndex = {};
+        toursData.forEach(tour => {
+            cardImageIndex[tour.id] = 0;
+        });
+
+        function createTourCardHTML(tour) {
+            return `
+                <article class="bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col justify-between transition hover:border-gray-400">
+                    <div>
+                        <!-- Individual Tour Card Image Slider -->
+                        <div class="relative h-56 bg-gray-100 overflow-hidden">
+                            <img
+                                id="tour-card-img-${tour.id}"
+                                src="${tour.images[0]}"
+                                onerror="this.src='https://placehold.co/800x500/F3F4F6/111827?text=Hanoi+Adventure'"
+                                alt="${tour.title}"
+                                class="w-full h-full object-cover transition duration-500"
+                            >
+                            <span id="tour-card-counter-${tour.id}" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/90 text-ink text-[11px] font-medium">
+                                Photo 1 / ${tour.images.length}
+                            </span>
+
+                            <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onclick="slideTourCardImage(${tour.id}, -1)"
+                                    class="px-2.5 py-1 rounded bg-white/90 hover:bg-white text-ink text-xs font-medium transition"
+                                >
+                                    Prev
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="slideTourCardImage(${tour.id}, 1)"
+                                    class="px-2.5 py-1 rounded bg-white/90 hover:bg-white text-ink text-xs font-medium transition"
+                                >
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tour Card Body -->
+                        <div class="p-5 sm:p-6">
+                            <div class="flex items-center justify-between gap-2 text-xs text-subtle mb-2">
+                                <span>${tour.duration}</span>
+                                <span>From Hanoi</span>
+                            </div>
+
+                            <h3
+                                onclick="openTourModal(${tour.id}, 'itinerary')"
+                                class="cursor-pointer text-lg font-bold text-ink hover:text-accent transition leading-snug"
+                            >
+                                ${tour.title}
+                            </h3>
+
+                            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+                                ${tour.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tour Card Footer: Price & Actions -->
+                    <div class="px-5 sm:px-6 pb-6 pt-4 border-t border-gray-100">
+                        <div class="mb-4">
+                            <span class="block text-xs text-subtle">Price</span>
+                            <span class="text-lg font-bold text-warm">${tour.priceDisplay}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button
+                                type="button"
+                                onclick="openTourModal(${tour.id}, 'itinerary')"
+                                class="px-3 py-2.5 rounded-md border border-gray-300 hover:border-ink text-ink text-xs font-medium transition text-center"
+                            >
+                                View Itinerary
+                            </button>
+                            <button
+                                type="button"
+                                onclick="openTourModal(${tour.id}, 'booking')"
+                                class="px-3 py-2.5 rounded-md bg-accent hover:bg-accentHover text-white text-xs font-medium transition text-center"
+                            >
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function slideTourCardImage(tourId, direction) {
+            const tour = toursData.find(t => t.id === tourId);
+            if (!tour) return;
+            const total = tour.images.length;
+            cardImageIndex[tourId] = (cardImageIndex[tourId] + direction + total) % total;
+
+            const imgEl = document.getElementById(`tour-card-img-${tourId}`);
+            const counterEl = document.getElementById(`tour-card-counter-${tourId}`);
+            if (imgEl) imgEl.src = tour.images[cardImageIndex[tourId]];
+            if (counterEl) counterEl.textContent = `Photo ${cardImageIndex[tourId] + 1} / ${total}`;
+        }
+
+        function renderAllTours() {
+            const landGrid = document.getElementById('land-tours-grid');
+            const cyclingGrid = document.getElementById('cycling-tours-grid');
+            const foodGrid = document.getElementById('food-tours-grid');
+
+            landGrid.innerHTML = toursData
+                .filter(t => t.subGroup === 'land')
+                .map(createTourCardHTML)
+                .join('');
+
+            cyclingGrid.innerHTML = toursData
+                .filter(t => t.subGroup === 'cycling')
+                .map(createTourCardHTML)
+                .join('');
+
+            foodGrid.innerHTML = toursData
+                .filter(t => t.subGroup === 'food')
+                .map(createTourCardHTML)
+                .join('');
+        }
+
+        function liveSearchTours(keyword) {
+            const query = keyword.trim();
+            const resultsSection = document.getElementById('search-results-section');
+            const headingEl = document.getElementById('search-results-heading');
+            const gridEl = document.getElementById('search-results-grid');
+
+            if (!query) {
+                resultsSection.classList.add('hidden');
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            const matched = toursData.filter(tour => {
+                const haystack = `${tour.title} ${tour.summary} ${tour.duration} ${tour.priceDisplay} ${tour.itinerary.map(i => i.step + ' ' + i.detail).join(' ')}`.toLowerCase();
+                return haystack.includes(lowerQuery);
+            });
+
+            resultsSection.classList.remove('hidden');
+            headingEl.textContent = `Found ${matched.length} ${matched.length === 1 ? 'tour' : 'tours'} for "${query}"`;
+
+            if (matched.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="col-span-full bg-white border border-gray-200 rounded-xl p-8 text-center">
+                        <p class="text-base font-semibold text-ink">No tours matched "${query}"</p>
+                        <p class="text-sm text-muted mt-1 mb-4">Try searching for Ha Giang, Ha Long, Sapa, Ba Be, Co Loa, Bat Trang, or Food Tour.</p>
+                        <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-md bg-ink text-white text-xs font-medium">
+                            Clear Search
+                        </button>
+                    </div>
+                `;
+            } else {
+                gridEl.innerHTML = matched.map(createTourCardHTML).join('');
+            }
+        }
+
+        function handleHeaderSearch(event) {
+            event.preventDefault();
+            const val = document.getElementById('header-search-input').value;
+            liveSearchTours(val);
+            const resultsSection = document.getElementById('search-results-section');
+            if (!resultsSection.classList.contains('hidden')) {
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('header-search-input').value = '';
+            document.getElementById('search-results-section').classList.add('hidden');
+        }
+
+        let currentHeroSlide = 0;
+        const totalHeroSlides = 3;
+
+        function showHeroSlide(index) {
+            for (let i = 0; i < totalHeroSlides; i++) {
+                const slide = document.getElementById(`hero-slide-${i}`);
+                if (i === index) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.remove('opacity-100');
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }
+        }
+
+        function changeHeroSlide(step) {
+            currentHeroSlide = (currentHeroSlide + step + totalHeroSlides) % totalHeroSlides;
+            showHeroSlide(currentHeroSlide);
+        }
+
+        setInterval(() => changeHeroSlide(1), 7000);
+
+        let activeModalTour = null;
+
+        function openTourModal(tourId, initialTab = 'itinerary') {
+            const tour = toursData.find(t => t.id === tourId);
+            if (!tour) return;
+            activeModalTour = tour;
+
+            document.getElementById('modal-category-label').textContent = tour.categoryLabel;
+            document.getElementById('modal-tour-title').textContent = tour.title;
+            document.getElementById('modal-duration').textContent = tour.duration;
+            document.getElementById('modal-price').textContent = tour.priceDisplay;
+
+            document.getElementById('booking-summary-title').textContent = `${tour.title} (${tour.duration})`;
+            document.getElementById('booking-summary-price').textContent = `Rate: ${tour.priceDisplay}`;
+
+            const listEl = document.getElementById('modal-itinerary-list');
+            listEl.innerHTML = tour.itinerary.map(item => `
+                <div class="p-4 rounded-lg border border-gray-200 bg-white">
+                    <h4 class="text-sm font-bold text-ink mb-1.5">${item.step}</h4>
+                    <p class="text-sm text-muted leading-relaxed">${item.detail}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('booking-confirmation-box').classList.add('hidden');
+            document.getElementById('tour-booking-form').classList.remove('hidden');
+
+            switchModalTab(initialTab);
+            document.getElementById('tour-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function switchModalTab(tabName) {
+            const tabItinerary = document.getElementById('tab-btn-itinerary');
+            const tabBooking = document.getElementById('tab-btn-booking');
+            const panelItinerary = document.getElementById('modal-panel-itinerary');
+            const panelBooking = document.getElementById('modal-panel-booking');
+
+            if (tabName === 'itinerary') {
+                tabItinerary.className = 'py-3 border-b-2 border-accent text-accent font-semibold transition';
+                tabBooking.className = 'py-3 border-b-2 border-transparent text-muted hover:text-ink transition';
+                panelItinerary.classList.remove('hidden');
+                panelBooking.classList.add('hidden');
+            } else {
+                tabBooking.className = 'py-3 border-b-2 border-accent text-accent font-semibold transition';
+                tabItinerary.className = 'py-3 border-b-2 border-transparent text-muted hover:text-ink transition';
+                panelBooking.classList.remove('hidden');
+                panelItinerary.classList.add('hidden');
+            }
+        }
+
+        function closeTourModal() {
+            document.getElementById('tour-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleTourBookingSubmit(event) {
+            event.preventDefault();
+            if (!activeModalTour) return;
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const email = document.getElementById('book-email').value.trim();
+            const guests = parseInt(document.getElementById('book-guests').value, 10) || 1;
+            const date = document.getElementById('book-date').value;
+            const totalUSD = activeModalTour.priceNumber * guests;
+
+            const detailEl = document.getElementById('booking-confirmation-detail');
+            detailEl.innerHTML = `
+                Thank you, <strong>${name}</strong> (Phone: <strong>${phone}</strong>, Email: <strong>${email}</strong>). Your request for 
+                <strong>${activeModalTour.title}</strong> for <strong>${guests} ${guests === 1 ? 'guest' : 'guests'}</strong> departing on <strong>${date}</strong> 
+                has been recorded. Estimated total: <strong>$${totalUSD.toLocaleString('en-US')}</strong>.
+            `;
+
+            document.getElementById('tour-booking-form').classList.add('hidden');
+            document.getElementById('booking-confirmation-box').classList.remove('hidden');
+            document.getElementById('tour-booking-form').reset();
+            document.getElementById('book-guests').value = 2;
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+
+            const feedbackBox = document.getElementById('contact-feedback');
+            const feedbackText = document.getElementById('contact-feedback-text');
+
+            feedbackText.textContent = `Thank you, ${name}. Hanoi Adventure has received your message and will follow up via phone (${phone}) or email (${email}).`;
+            feedbackBox.classList.remove('hidden');
+            document.getElementById('contact-form').reset();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllTours();
+        });
+    </script>
+</body>
+</html>
